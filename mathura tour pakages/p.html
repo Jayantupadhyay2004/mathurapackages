@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tour & Travel Mathura</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 40px;
+  background:#fff;
+  box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.logo img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+}
+.logo h2{
+  font-size:22px;
+  font-weight:700;
+  color:#d12b1f;
+  text-transform:uppercase;
+}
+nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:#333;
+  font-weight:600;
+  transition:.3s;
+}
+nav a:hover{
+  color:#d12b1f;
+}
+
+
+
+
+  :root{
+    --bg:#fff;
+    --card:#f8fafc;
+    --accent:#0ea5a4;
+    --text:#0f172a;
+    --muted:#64748b;
+    --radius:12px;
+  }
+
+  .about-section{
+    display:flex;
+    justify-content:center;
+    padding:28px 16px;
+    background:linear-gradient(180deg,#ffffff 0%, #f7fbfd 100%);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  }
+
+  .about-wrap{
+    width:100%;
+    max-width:840px;
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:0 6px 18px rgba(2,6,23,0.06);
+  }
+
+  .about-title{
+    margin:0 0 10px 0;
+    font-size:1.25rem;
+    color:var(--text);
+  }
+
+  .about-excerpt{
+    margin:0 0 12px 0;
+    color:var(--muted);
+    line-height:1.45;
+  }
+
+  /* hide native checkbox visually but keep it accessible */
+  .about-toggle{
+    position:absolute;
+    left:-9999px;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+  }
+
+  /* content container — the extra paragraph will expand/collapse */
+  .about-content{
+    overflow:hidden;
+  }
+
+  .about-more{
+    margin:0;
+    color:var(--text);
+    line-height:1.6;
+    max-height:0;               /* collapsed */
+    overflow:hidden;
+    transition:max-height .42s cubic-bezier(.2,.9,.2,1);
+    /* small fade using gradient trick */
+    mask-image:linear-gradient(#000 60%, transparent);
+    -webkit-mask-image:linear-gradient(#000 60%, transparent);
+  }
+
+  /* when checkbox checked, expand */
+  .about-toggle:checked ~ .about-content .about-more{
+    max-height:1000px; /* large enough to show full text */
+    mask-image:none;
+    -webkit-mask-image:none;
+  }
+
+  /* Read more button (label) styling */
+  .read-more-btn{
+    display:inline-block;
+    margin-top:14px;
+    padding:9px 14px;
+    border-radius:999px;
+    background:transparent;
+    border:1.5px solid var(--accent);
+    color:var(--accent);
+    font-weight:600;
+    cursor:pointer;
+    user-select:none;
+    transition:all .18s ease;
+    font-size:0.95rem;
+  }
+
+  .read-more-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 6px 18px rgba(14,165,164,0.08);
+  }
+
+  /* label text — toggles between "Read more" and "Read less" */
+  .read-more-btn::after{
+    content:"Read more";
+    display:inline-block;
+  }
+
+  .about-toggle:checked ~ .read-more-btn::after{
+    content:"Read less";
+  }
+
+  /* small responsive tweak */
+  @media (max-width:520px){
+    .about-wrap{ padding:16px; border-radius:10px; }
+    .about-title{ font-size:1.1rem; }
+  }
+
+
+  * { box-sizing: border-box; font-family: Poppins, sans-serif; }
+
+  .popup-section {
+    text-align: center;
+    padding: 80px 20px;
+    background: #f8fafc;
+  }
+
+  .open-btn {
+    background: #0b6e4f;
+    color: #fff;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+  .open-btn:hover { background: #095d43; }
+
+  /* Popup base (hidden by default) */
+  .popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+  }
+
+  /* Show popup when target matched */
+  .open-btn:focus + .popup,
+  .popup:target {
+    display: flex;
+  }
+
+  .popup-content {
+    background: #fff;
+    width: 90%;
+    max-width: 400px;
+    padding: 25px 30px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease;
+  }
+
+  .popup-content h2 {
+    margin-top: 0;
+    color: #0b6e4f;
+  }
+
+  .popup-content input,
+  .popup-content textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .popup-content button {
+    background: #0b6e4f;
+    color: #fff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .popup-content button:hover { background: #094f3b; }
+
+  .close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    text-decoration: none;
+    color: #555;
+    font-size: 22px;
+    font-weight: bold;
+  }
+  .close-btn:hover { color: #000; }
+
+  @keyframes fadeIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+
+</style>
+</head>
+<body>
+
+  <!-- About Us section — HTML + CSS only (no JavaScript) -->
+<section class="about-section">
+  <div class="about-wrap">
+    <h2 class="about-title">About Us</h2>
+
+    <p class="about-excerpt">
+      We are Brajbhoomi Tours — crafting soulful Mathura & Vrindavan experiences with comfort and care.
+    </p>
+
+    <!-- hidden checkbox controls the "read more" state -->
+    <input type="checkbox" id="about-toggle" class="about-toggle" />
+
+    <!-- expandable content -->
+    <div class="about-content">
+      <p class="about-more">
+        Founded by travel lovers, we blend devotion, culture and relaxation into every itinerary.
+        Our packages include temple visits, comfortable dharamshalas, local guides and curated
+        experiences so you can explore at an easy pace. We prioritise safety, authentic local
+        interactions and flexible schedules — whether you want a short weekend trip or a relaxed
+        spiritual journey across the Brajbhoomi region.
+      </p>
+    </div>
+
+    <!-- label acts as the Read more / Read less button -->
+    <label for="about-toggle" class="read-more-btn" aria-hidden="true"></label>
+  </div>
+</section>
+
+
+<header>
+  <div class="logo">
+    <img src="https://i.ibb.co/vVfBxCt/krishna.png" alt="Logo">
+    <h2>Tour & Travel Mathura</h2>
+  </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Packages</a>
+    <a href="#">Temples</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<!-- Popup Form (HTML + CSS only) -->
+<section class="popup-section">
+  <button class="open-btn">Enquire Now</button>
+
+  <div class="popup" id="popup-form">
+    <div class="popup-content">
+      <a href="#" class="close-btn">×</a>
+      <h2>Enquiry Form</h2>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Contact Number" required>
+        <textarea placeholder="Message" rows="3" required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
+
+</body>
+</html>
+

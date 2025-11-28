@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Registration Form</title>
+<!-- <script>
+function value(){
+     var name = document.getElementById("name");
+     var contact = document.getElementById("contact");
+     var email = document.getElementById("email");
+     var professio = document.getElementById("profession");
+     document.writeln("your info:"+"br"+"your name:"+name+"<br>");
+document.writeln("your info:"+"br"+"your contact:"+contact+"<br>");
+document.writeln("your info:"+"br"+"your email:"+email+"<br>");
+document.writeln("your info:"+"br"+"your profession:"+profession+"<br>");
+
+}
+</script> -->
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background: linear-gradient(135deg, #252525, #2525fc);
+    }
+
+    .form-box{
+        width:380px;
+        padding:30px;
+        background: rgba(255,255,255,0.20);
+        border-radius:15px;
+        backdrop-filter: blur(10px);
+        box-shadow:0 0 25px rgba(0,0,0,0.3);
+        animation: fadeIn .7s ease-in-out;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0; transform:scale(.95);}
+        to{opacity:1; transform:scale(1);}
+    }
+
+    .form-box h2{
+        text-align:center;
+        margin-bottom:15px;
+        color:#fff;
+        font-weight:600;
+    }
+
+    .form-box input, .form-box select, .form-box textarea{
+        width:100%;
+        padding:12px;
+        margin:8px 0;
+        border:none;
+        border-radius:8px;
+        background: rgba(255,255,255,0.35);
+        color:#fff;
+        font-size:15px;
+        outline:none;
+        transition:0.3s;
+    }
+
+    .form-box input::placeholder,
+    .form-box textarea::placeholder{
+        color:#f4f4f4;
+    }
+
+    .form-box input:focus,
+    .form-box select:focus,
+    .form-box textarea:focus{
+        background:rgba(255,255,255,0.55);
+        color:#000;
+    }
+
+    .form-box select{
+        color:#fff;
+    }
+
+    .form-box button{
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:25px;
+        background:#fff;
+        color:#2575;
+        font-weight:600;
+        cursor:pointer;
+        margin-top:10px;
+        font-size:16px;
+        transition:.3s;
+    }
+
+    .form-box button:hover{
+        background:#2575;
+        color:#fff;
+        letter-spacing:1px;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Contact Us for Booking</h2>
+    <form action="registration.js" method="post">
+        <input type="text" placeholder="Full Name" required id="name">
+        <input type="text" placeholder="Contact Number" required id="contact">
+        <input type="email" placeholder="Email Address" required id="email">
+        <textarea rows="4" placeholder="Remark / Feedback"></textarea>
+
+        <button type="submit">Register Now</button>
+    </form>
+</div>
+
+</body>
+</html>
